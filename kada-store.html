@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kada — Handcrafted Bangles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c1a17;
+    --ivory:#f7f3ec;
+    --green:#0f3d2e;
+    --green-dark:#0a2b20;
+    --brass:#c9a24b;
+    --clay:#b5654a;
+    --line: rgba(28,26,23,0.12);
+    --radius: 2px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    letter-spacing:-0.01em;
+  }
+  a{color:inherit;text-decoration:none;}
+  img,svg{display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+
+  /* ===== NAV ===== */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:var(--ivory);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-wrap{
+    max-width:1200px; margin:0 auto;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 28px;
+  }
+  .logo{
+    font-family:'Fraunces',serif;
+    font-size:24px; font-weight:600;
+    letter-spacing:0.02em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .logo .dot{width:8px;height:8px;border-radius:50%;background:var(--clay);}
+  nav ul{list-style:none;display:flex;gap:34px;}
+  nav a{font-size:14px;letter-spacing:0.03em;text-transform:uppercase;opacity:0.75;transition:opacity .2s;}
+  nav a:hover{opacity:1;}
+  .cart-btn{
+    display:flex; align-items:center; gap:8px;
+    padding:9px 16px;
+    border:1px solid var(--ink);
+    border-radius:var(--radius);
+    font-size:13px; letter-spacing:0.03em; text-transform:uppercase;
+    position:relative;
+    transition:background .2s,color .2s;
+  }
+  .cart-btn:hover{background:var(--ink);color:var(--ivory);}
+  .cart-count{
+    background:var(--clay); color:var(--ivory);
+    width:18px;height:18px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px; font-weight:600;
+  }
+
+  /* ===== HERO ===== */
+  .hero{
+    max-width:1200px; margin:0 auto;
+    padding:90px 28px 70px;
+    display:grid; grid-template-columns: 1.1fr 0.9fr; gap:60px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-size:12px; letter-spacing:0.16em; text-transform:uppercase;
+    color:var(--clay); font-weight:600; margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(40px,5.5vw,68px);
+    line-height:1.02;
+    color:var(--green-dark);
+  }
+  .hero h1 em{font-style:italic; color:var(--clay);}
+  .hero p{
+    margin-top:22px; font-size:16px; line-height:1.7; max-width:440px; opacity:0.8;
+  }
+  .hero-cta{
+    margin-top:34px; display:flex; gap:16px; align-items:center;
+  }
+  .btn-primary{
+    background:var(--green-dark); color:var(--ivory);
+    padding:14px 28px; border-radius:var(--radius);
+    font-size:13px; letter-spacing:0.05em; text-transform:uppercase;
+    transition:background .2s;
+  }
+  .btn-primary:hover{background:var(--clay);}
+  .btn-ghost{
+    font-size:13px; letter-spacing:0.03em; text-transform:uppercase;
+    border-bottom:1px solid var(--ink); padding-bottom:2px;
+  }
+
+  /* signature bangle stack animation */
+  .bangle-stage{
+    position:relative; height:420px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .bangle-stage svg{overflow:visible;}
+  .bangle{
+    transform-origin:center;
+    animation: bangleFloat 6s ease-in-out infinite;
+  }
+  .bangle:nth-child(2){animation-delay:-1.5s;}
+  .bangle:nth-child(3){animation-delay:-3s;}
+  .bangle:nth-child(4){animation-delay:-4.5s;}
+  @keyframes bangleFloat{
+    0%,100%{transform:translateY(0px) rotate(0deg);}
+    50%{transform:translateY(-14px) rotate(2deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .bangle{animation:none;}
+  }
+
+  /* ===== CATALOG ===== */
+  .section-head{
+    max-width:1200px; margin:0 auto; padding:0 28px;
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:38px;
+  }
+  .section-head h2{font-size:32px; color:var(--green-dark);}
+  .section-head span{font-size:13px; opacity:0.6;}
+  #catalog{padding:60px 0 40px;}
+
+  .grid{
+    max-width:1200px; margin:0 auto; padding:0 28px;
+    display:grid; grid-template-columns:repeat(4,1fr); gap:28px;
+  }
+  .card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    display:flex; flex-direction:column;
+    transition:transform .25s, box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-4px); box-shadow:0 16px 32px rgba(15,61,46,0.10);}
+  .card-art{
+    height:190px; display:flex; align-items:center; justify-content:center;
+    background: var(--art-bg, var(--ivory));
+  }
+  .card-body{padding:18px 18px 20px; display:flex; flex-direction:column; gap:6px; flex:1;}
+  .card-tag{font-size:11px; text-transform:uppercase; letter-spacing:0.08em; color:var(--clay); font-weight:600;}
+  .card-title{font-family:'Fraunces',serif; font-size:19px; font-weight:500;}
+  .card-desc{font-size:13px; opacity:0.65; line-height:1.5; flex:1;}
+  .card-foot{display:flex; align-items:center; justify-content:space-between; margin-top:10px;}
+  .card-price{font-family:'Fraunces',serif; font-size:18px; font-weight:600; color:var(--green-dark);}
+  .add-btn{
+    font-size:12px; letter-spacing:0.04em; text-transform:uppercase;
+    border:1px solid var(--ink); padding:8px 14px; border-radius:var(--radius);
+    transition:background .2s,color .2s;
+  }
+  .add-btn:hover{background:var(--ink); color:var(--ivory);}
+  .add-btn.added{background:var(--green-dark); color:var(--ivory); border-color:var(--green-dark);}
+
+  /* ===== FOOTER ===== */
+  footer{
+    margin-top:80px; padding:50px 28px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    max-width:1200px; margin-left:auto; margin-right:auto;
+  }
+  footer p{font-size:13px; opacity:0.55;}
+
+  /* ===== CART DRAWER ===== */
+  .overlay{
+    position:fixed; inset:0; background:rgba(15,61,46,0.35);
+    opacity:0; pointer-events:none; transition:opacity .3s; z-index:60;
+  }
+  .overlay.open{opacity:1; pointer-events:auto;}
+  .drawer{
+    position:fixed; top:0; right:0; height:100%; width:400px; max-width:92vw;
+    background:var(--ivory); z-index:70;
+    transform:translateX(100%); transition:transform .35s cubic-bezier(.4,0,.2,1);
+    display:flex; flex-direction:column;
+    box-shadow:-10px 0 40px rgba(0,0,0,0.15);
+  }
+  .drawer.open{transform:translateX(0);}
+  .drawer-head{
+    padding:24px 26px; border-bottom:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+  }
+  .drawer-head h3{font-size:20px; color:var(--green-dark);}
+  .close-btn{font-size:22px; line-height:1; opacity:0.6;}
+  .close-btn:hover{opacity:1;}
+  .drawer-items{flex:1; overflow-y:auto; padding:10px 26px;}
+  .empty-cart{padding:60px 0; text-align:center; opacity:0.5; font-size:14px;}
+  .cart-item{
+    display:flex; gap:14px; padding:16px 0; border-bottom:1px solid var(--line);
+  }
+  .cart-item-art{
+    width:56px; height:56px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--art-bg, var(--ivory)); flex-shrink:0;
+  }
+  .cart-item-info{flex:1; display:flex; flex-direction:column; gap:4px;}
+  .cart-item-title{font-size:14px; font-weight:600;}
+  .cart-item-price{font-size:13px; opacity:0.6;}
+  .qty-row{display:flex; align-items:center; gap:10px; margin-top:2px;}
+  .qty-btn{
+    width:22px; height:22px; border:1px solid var(--line); border-radius:50%;
+    display:flex; align-items:center; justify-content:center; font-size:13px;
+  }
+  .qty-btn:hover{background:var(--ink); color:var(--ivory); border-color:var(--ink);}
+  .remove-btn{font-size:11px; text-transform:uppercase; letter-spacing:0.04em; opacity:0.5; margin-top:6px;}
+  .remove-btn:hover{opacity:1; color:var(--clay);}
+  .drawer-foot{padding:22px 26px 28px; border-top:1px solid var(--line);}
+  .total-row{display:flex; justify-content:space-between; font-size:15px; margin-bottom:16px;}
+  .total-row span:last-child{font-family:'Fraunces',serif; font-weight:600; font-size:19px; color:var(--green-dark);}
+  .checkout-btn{
+    width:100%; background:var(--green-dark); color:var(--ivory);
+    padding:15px; border-radius:var(--radius);
+    font-size:13px; letter-spacing:0.05em; text-transform:uppercase;
+    transition:background .2s;
+  }
+  .checkout-btn:hover{background:var(--clay);}
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr; padding-top:50px;}
+    .bangle-stage{height:280px; order:-1;}
+    .grid{grid-template-columns:repeat(2,1fr);}
+    nav ul{display:none;}
+  }
+  @media (max-width:520px){
+    .grid{grid-template-columns:1fr;}
+    .drawer{width:100%;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="logo"><span class="dot"></span>Kada</div>
+    <nav>
+      <ul>
+        <li><a href="#catalog">دستکاری چوڑیاں</a></li>
+        <li><a href="#about">ہمارے بارے میں</a></li>
+      </ul>
+    </nav>
+    <button class="cart-btn" id="cartToggle">
+      Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">ہاتھ سے بنی ہوئی — محدود تعداد</div>
+    <h1>ہر چوڑی ایک <em>کہانی</em><br>سناتی ہے۔</h1>
+    <p>پیتل، چاندی اور مٹی کے رنگوں میں ڈھلی دستکاری چوڑیاں — لاہور کے کاریگروں کے ہاتھوں تیار۔ اپنی پسند کی چوڑی چنیں اور کارٹ میں شامل کریں۔</p>
+    <div class="hero-cta">
+      <a href="#catalog" class="btn-primary">مجموعہ دیکھیں</a>
+      <a href="#about" class="btn-ghost">ہماری کہانی</a>
+    </div>
+  </div>
+  <div class="bangle-stage">
+    <svg viewBox="0 0 300 300" width="320" height="320">
+      <circle class="bangle" cx="150" cy="150" r="115" fill="none" stroke="#c9a24b" stroke-width="14"/>
+      <circle class="bangle" cx="150" cy="150" r="90" fill="none" stroke="#b5654a" stroke-width="10"/>
+      <circle class="bangle" cx="150" cy="150" r="68" fill="none" stroke="#0f3d2e" stroke-width="16"/>
+      <circle class="bangle" cx="150" cy="150" r="44" fill="none" stroke="#c9a24b" stroke-width="7"/>
+    </svg>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="section-head">
+    <h2>مجموعہ</h2>
+    <span id="itemTotal">6 اشیاء</span>
+  </div>
+  <div class="grid" id="productGrid"></div>
+</section>
+
+<footer id="about">
+  <div>
+    <div class="logo" style="font-size:18px;"><span class="dot"></span>Kada</div>
+    <p style="margin-top:6px;">لاہور میں ہاتھ سے بنائی گئی — ہر ٹکڑا منفرد ہے۔</p>
+  </div>
+  <p>© 2026 Kada Studio</p>
+</footer>
+
+<div class="overlay" id="overlay"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3>آپ کا کارٹ</h3>
+    <button class="close-btn" id="closeDrawer">&times;</button>
+  </div>
+  <div class="drawer-items" id="drawerItems"></div>
+  <div class="drawer-foot">
+    <div class="total-row"><span>مجموعی رقم</span><span id="drawerTotal">Rs. 0</span></div>
+    <button class="checkout-btn">چیک آؤٹ کریں</button>
+  </div>
+</div>
+
+<script>
+const products = [
+  {id:1, title:"سونہری کڑا", tag:"برس", desc:"باریک نقش و نگار والا کلاسک پیتل کڑا۔", price:2400, color:"#f3e6c9", ring:"#c9a24b"},
+  {id:2, title:"مٹیالا کڑا", tag:"مٹی رنگ", desc:"دستکاری مٹی رنگ کی چوڑی، روزمرہ پہننے کے لیے۔", price:1800, color:"#f0ddd3", ring:"#b5654a"},
+  {id:3, title:"سبز جواہر کڑا", tag:"شاہی سبز", desc:"بھاری، محفلوں کے لیے موزوں نمایاں کڑا۔", price:3200, color:"#dbe8e1", ring:"#0f3d2e"},
+  {id:4, title:"باریک چاندی چوڑی", tag:"چاندی", desc:"ہلکی پھلکی، روزمرہ پہننے کے لیے موزوں۔", price:1500, color:"#eceae6", ring:"#8a8a86"},
+  {id:5, title:"دوہرا تہہ کڑا", tag:"مخلوط", desc:"پیتل اور مٹی رنگ کا امتزاج، دو تہوں والا ڈیزائن۔", price:2900, color:"#f2e2cf", ring:"#c9a24b"},
+  {id:6, title:"نازک لڑی کڑا", tag:"لڑی", desc:"باریک زنجیروں سے بنی نازک چوڑی۔", price:2100, color:"#e9e2d6", ring:"#b5654a"},
+];
+
+let cart = {};
+
+function renderProducts(){
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = products.map(p => `
+    <div class="card">
+      <div class="card-art" style="--art-bg:${p.color}">
+        <svg viewBox="0 0 100 100" width="90" height="90">
+          <circle cx="50" cy="50" r="34" fill="none" stroke="${p.ring}" stroke-width="10"/>
+        </svg>
+      </div>
+      <div class="card-body">
+        <div class="card-tag">${p.tag}</div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-foot">
+          <div class="card-price">Rs. ${p.price.toLocaleString()}</div>
+          <button class="add-btn" data-id="${p.id}">کارٹ میں شامل کریں</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  grid.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const id = Number(btn.dataset.id);
+      addToCart(id);
+      btn.textContent = 'شامل ہو گیا ✓';
+      btn.classList.add('added');
+      setTimeout(() => {
+        btn.textContent = 'کارٹ میں شامل کریں';
+        btn.classList.remove('added');
+      }, 900);
+    });
+  });
+}
+
+function addToCart(id){
+  cart[id] = (cart[id] || 0) + 1;
+  updateCartUI();
+}
+function changeQty(id, delta){
+  cart[id] = (cart[id] || 0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  updateCartUI();
+}
+function removeItem(id){
+  delete cart[id];
+  updateCartUI();
+}
+
+function updateCartUI(){
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartCount').textContent = count;
+
+  const drawerItems = document.getElementById('drawerItems');
+  const ids = Object.keys(cart);
+  if(ids.length === 0){
+    drawerItems.innerHTML = '<div class="empty-cart">آپ کا کارٹ ابھی خالی ہے۔</div>';
+  } else {
+    drawerItems.innerHTML = ids.map(idStr => {
+      const id = Number(idStr);
+      const p = products.find(pr => pr.id === id);
+      const qty = cart[id];
+      return `
+        <div class="cart-item">
+          <div class="cart-item-art" style="--art-bg:${p.color}">
+            <svg viewBox="0 0 100 100" width="34" height="34">
+              <circle cx="50" cy="50" r="34" fill="none" stroke="${p.ring}" stroke-width="12"/>
+            </svg>
+          </div>
+          <div class="cart-item-info">
+            <div class="cart-item-title">${p.title}</div>
+            <div class="cart-item-price">Rs. ${p.price.toLocaleString()}</div>
+            <div class="qty-row">
+              <button class="qty-btn" onclick="changeQty(${id},-1)">−</button>
+              <span>${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${id},1)">+</button>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${id})">ہٹائیں</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  const total = ids.reduce((sum, idStr) => {
+    const id = Number(idStr);
+    const p = products.find(pr => pr.id === id);
+    return sum + p.price * cart[id];
+  }, 0);
+  document.getElementById('drawerTotal').textContent = `Rs. ${total.toLocaleString()}`;
+}
+
+const drawer = document.getElementById('drawer');
+const overlay = document.getElementById('overlay');
+function openDrawer(){ drawer.classList.add('open'); overlay.classList.add('open'); }
+function closeDrawerFn(){ drawer.classList.remove('open'); overlay.classList.remove('open'); }
+
+document.getElementById('cartToggle').addEventListener('click', openDrawer);
+document.getElementById('closeDrawer').addEventListener('click', closeDrawerFn);
+overlay.addEventListener('click', closeDrawerFn);
+
+renderProducts();
+updateCartUI();
+</script>
+
+</body>
+</html>
